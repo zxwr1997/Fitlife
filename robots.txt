@@ -6,6 +6,9 @@ Allow: /Fitlife/
 Allow: /Fitlife/index.html
 Allow: /Fitlife/classes.html
 Allow: /Fitlife/tools.html
+Allow: /Fitlife/faq-feedback.html
+Allow: /Fitlife/checklist.html
+Allow: /Fitlife/blog.html
 Allow: /Fitlife/dashboard.html
 Allow: /Fitlife/style.css
 Allow: /Fitlife/script.js

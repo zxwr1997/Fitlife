@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ &amp; Feedback Page | Class Booking, QR Pass, Trainers &amp; Counters - FitLife</title>
+    <meta name="description" content="Expandable FAQ answers on FitLife online fitness class booking, smart QR code gym access, personal trainer inquiries, and visitor counters, plus a live feedback form.">
+    <link rel="stylesheet" href="style.css?v=7">
+    <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
+    <script type="text/javascript">
+        window.YANDEX_METRIKA_ID = 114398340;
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(114398340, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114398340" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body data-page="faq-feedback">
+    <nav class="navbar">
+        <div class="logo">FitLife Gym</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Book Class</a></li>
+            <li><a href="tools.html">Fitness Tools</a></li>
+            <li><a href="faq-feedback.html" class="active">FAQ &amp; Feedback</a></li>
+            <li><a href="checklist.html">Checklist</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-banner">
+            <span class="card-tag">Member Support • FAQ &amp; Feedback</span>
+            <h1>FitLife <span class="kw-title">FAQ</span> &amp; <span class="kw-title">Feedback Page</span></h1>
+            <p class="page-intro">
+                Click any question in the <strong class="kw">FAQ</strong> section to expand or collapse answers covering
+                <strong class="kw">online fitness class booking</strong>, <strong class="kw">smart QR code gym access</strong>,
+                <strong class="kw">personal trainer</strong> consultations, and <strong class="kw">visitor counters</strong>, or submit your note on the <strong class="kw">feedback page</strong>.
+            </p>
+            <div class="filter-bar" role="group" aria-label="Filter FAQ by Topic">
+                <button type="button" class="filter-btn active" onclick="filterFaq('all', this)">All FAQs</button>
+                <button type="button" class="filter-btn" onclick="filterFaq('booking', this)">Booking &amp; Trainers</button>
+                <button type="button" class="filter-btn" onclick="filterFaq('access-stats', this)">QR Pass &amp; Counters</button>
+            </div>
+        </div>
+
+        <div class="two-col-layout">
+            <section class="tool-card" aria-labelledby="faqHeading">
+                <div class="tool-header">
+                    <span class="card-tag">Expandable Q&amp;A</span>
+                    <h2 id="faqHeading">Frequently Asked Questions (FAQ)</h2>
+                    <p class="tool-subtitle">Click a question to expand or collapse its answer.</p>
+                </div>
+
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item" data-cat="booking">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>1. How does online fitness class booking work on FitLife?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Visit <a href="classes.html" class="inline-link">Book Class</a> to view Morning Yoga, HIIT Extreme, and Core Pilates sessions, filter by style, and click <strong>Reserve Seat</strong> while seats remain available. Confirmed bookings are saved in your browser and shown on <a href="dashboard.html" class="inline-link">My Dashboard</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-cat="access-stats">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>2. How do I use the Smart QR Code Gym Access pass for turnstile entry?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Open <a href="dashboard.html" class="inline-link">My Dashboard</a> to view your <strong>Smart QR Code Gym Access Pass</strong> and scan it at the gym entrance for contactless check-in.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-cat="booking">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>3. How can I inquire about a Personal Trainer or choose the right class?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Each class card on <a href="classes.html" class="inline-link">Book Class</a> lists its assigned instructor (such as certified yoga, personal training, or Pilates specialists), and you can also select <strong>Personal Trainer Inquiry</strong> in the Feedback form on this page to request coaching guidance.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-cat="access-stats">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>4. How do the Custom JS Counter, REST API Counter, and Yandex.Metrika work?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The footer displays a <strong>Custom JS Counter</strong> (stored locally per total and per-page visits in <code>localStorage</code> with a Reset button), a live <strong>REST API Counter</strong> (<code>api.counterapi.dev</code> global views), and <strong>Yandex.Metrika</strong> (ID: <code>114398340</code>) for behavioral analytics.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tool-card" id="feedback-section" aria-labelledby="feedbackHeading">
+                <div class="tool-header">
+                    <span class="card-tag">Member Feedback</span>
+                    <h2 id="feedbackHeading">Member Feedback Form</h2>
+                    <p class="tool-subtitle">Enter your name, topic, rating, and message—submissions appear immediately below and persist in <code>localStorage</code>.</p>
+                </div>
+
+                <form id="feedbackForm" class="tool-form" onsubmit="submitFeedback(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fbName">Name</label>
+                            <input type="text" id="fbName" placeholder="e.g., Alex Chen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fbTopic">Topic</label>
+                            <select id="fbTopic">
+                                <option value="Online Class Booking">Online Class Booking</option>
+                                <option value="QR Code Gym Access">QR Code Gym Access</option>
+                                <option value="Personal Trainer Inquiry">Personal Trainer Inquiry</option>
+                                <option value="Visitor Counters & Analytics">Visitor Counters &amp; Analytics</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rating (1–5)</label>
+                        <div class="rating-row" id="ratingGroup">
+                            <button type="button" class="rating-btn" data-rating="1" onclick="setFeedbackRating(1, this)">1 ★</button>
+                            <button type="button" class="rating-btn" data-rating="2" onclick="setFeedbackRating(2, this)">2 ★</button>
+                            <button type="button" class="rating-btn" data-rating="3" onclick="setFeedbackRating(3, this)">3 ★</button>
+                            <button type="button" class="rating-btn" data-rating="4" onclick="setFeedbackRating(4, this)">4 ★</button>
+                            <button type="button" class="rating-btn active" data-rating="5" onclick="setFeedbackRating(5, this)">5 ★</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fbMessage">Message</label>
+                        <textarea id="fbMessage" rows="4" class="form-textarea" placeholder="Write your feedback, trainer question, or suggestion..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn tool-primary-btn">Submit Feedback</button>
+                    <p id="feedbackStatus" class="save-feedback" aria-live="polite"></p>
+                </form>
+
+                <div class="recent-feedback-box">
+                    <h3>Submitted Feedback List</h3>
+                    <ul id="feedbackList" class="feedback-list">
+                        <li class="small-text">No feedback submitted yet.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="counter-bar" aria-label="Website Visitor Counters">
+            <div class="counter-item">
+                <span class="counter-label">Custom JS Counter:</span>
+                <button type="button" class="counter-pill-btn" onclick="incrementCustomCounter()" title="Click to add +1 visit locally">
+                    <strong id="customTotalVisits">0</strong> visits
+                    <span class="counter-sub">(<span id="customPageVisits">0</span> this page)</span>
+                    <span class="pill-tag">+1</span>
+                </button>
+                <button type="button" class="counter-reset-btn" onclick="resetCustomCounter()">Reset</button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">API Counter (REST API):</span>
+                <button type="button" class="counter-pill-btn api-btn" id="apiCounterBtn" onclick="hitApiCounter(true)" title="Click to send a live API request (+1 global view)">
+                    <strong id="apiGlobalVisits">Loading...</strong> global views
+                    <span class="pill-tag">+1 API</span>
+                </button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">Yandex.Metrika:</span>
+                <a class="counter-pill-link" id="yandexStatus" href="https://metrika.yandex.ru/dashboard?id=114398340" target="_blank" rel="noopener noreferrer" title="Open Yandex.Metrika Analytics Dashboard">
+                    Active (ID: 114398340) ↗
+                </a>
+            </div>
+        </div>
+        <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
+    </footer>
+
+    <script src="script.js?v=7"></script>
+</body>
+</html>

@@ -466,3 +466,150 @@ function resetIntervalTimer() {
     if (startBtn) startBtn.textContent = 'Start Workout';
     updateTimerUI();
 }
+
+
+// ==========================================
+// 7. FAQ & Feedback Page Logic
+// ==========================================
+let selectedFeedbackRating = 5;
+
+function toggleFaq(btnEl) {
+    const item = btnEl.closest('.faq-item');
+    if (!item) return;
+    const isOpen = item.classList.toggle('open');
+    const icon = btnEl.querySelector('.faq-icon');
+    if (icon) icon.textContent = isOpen ? '−' : '+';
+}
+
+function filterFaq(category, btnEl) {
+    document.querySelectorAll('.page-banner .filter-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    document.querySelectorAll('#faqList .faq-item').forEach(item => {
+        const cat = item.getAttribute('data-cat');
+        item.style.display = (category === 'all' || cat === category) ? '' : 'none';
+    });
+}
+
+function setFeedbackRating(rating, btnEl) {
+    selectedFeedbackRating = rating;
+    document.querySelectorAll('#ratingGroup .rating-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+}
+
+function renderFeedbackList() {
+    const listEl = document.getElementById('feedbackList');
+    if (!listEl) return;
+    const items = JSON.parse(localStorage.getItem('fitlife_feedback_items') || '[]');
+    if (items.length === 0) {
+        listEl.innerHTML = '<li class="small-text">No feedback submitted yet.</li>';
+        return;
+    }
+    listEl.innerHTML = items.map(entry => `
+        <li class="feedback-entry">
+            <div><strong>${escapeHtml(entry.name)}</strong> • <span class="badge">${escapeHtml(entry.topic)}</span> • <span>${'★'.repeat(entry.rating)}</span></div>
+            <p class="small-text" style="margin-top:0.35rem;">${escapeHtml(entry.message)}</p>
+        </li>
+    `).join('');
+}
+
+function submitFeedback(event) {
+    event.preventDefault();
+    const nameInput = document.getElementById('fbName');
+    const topicInput = document.getElementById('fbTopic');
+    const msgInput = document.getElementById('fbMessage');
+    const statusEl = document.getElementById('feedbackStatus');
+    if (!nameInput || !msgInput) return;
+
+    const entry = {
+        name: nameInput.value.trim(),
+        topic: topicInput ? topicInput.value : 'Online Class Booking',
+        rating: selectedFeedbackRating,
+        message: msgInput.value.trim()
+    };
+    const items = JSON.parse(localStorage.getItem('fitlife_feedback_items') || '[]');
+    items.unshift(entry);
+    localStorage.setItem('fitlife_feedback_items', JSON.stringify(items.slice(0, 20)));
+
+    msgInput.value = '';
+    if (statusEl) statusEl.textContent = '✓ Saved to list & localStorage.';
+    renderFeedbackList();
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+// ==========================================
+// 8. 8-Item Workout & Gym Entry Checklist Logic
+// ==========================================
+const DEFAULT_CHECKLIST_8 = [
+    { id: 'c8_1', text: 'Reserve your class seat in advance on the Book Class page', cat: 'Booking', done: false },
+    { id: 'c8_2', text: 'Confirm your booking status and class time in My Dashboard', cat: 'Booking', done: false },
+    { id: 'c8_3', text: 'Open your Smart QR Code Gym Access pass on your phone', cat: 'Entry', done: false },
+    { id: 'c8_4', text: 'Pack clean indoor training shoes and a workout towel', cat: 'Gear', done: false },
+    { id: 'c8_5', text: 'Bring a reusable water bottle for hydration', cat: 'Gear', done: false },
+    { id: 'c8_6', text: 'Pack yoga mat or non-slip grip socks if attending Yoga/Pilates', cat: 'Gear', done: false },
+    { id: 'c8_7', text: 'Check your daily calorie & macro target before or after training', cat: 'Nutrition', done: false },
+    { id: 'c8_8', text: 'Arrive 10 minutes early for check-in and warm-up', cat: 'Entry', done: false }
+];
+
+function getChecklistItems() {
+    const raw = localStorage.getItem('fitlife_checklist_8_v13');
+    if (!raw) {
+        localStorage.setItem('fitlife_checklist_8_v13', JSON.stringify(DEFAULT_CHECKLIST_8));
+        return DEFAULT_CHECKLIST_8.map(x => Object.assign({}, x));
+    }
+    try {
+        return JSON.parse(raw);
+    } catch (e) {
+        return DEFAULT_CHECKLIST_8.map(x => Object.assign({}, x));
+    }
+}
+
+function renderChecklist() {
+    const listEl = document.getElementById('workoutChecklist');
+    if (!listEl) return;
+
+    const items = getChecklistItems();
+    const doneCount = items.filter(i => i.done).length;
+    const totalCount = items.length;
+    const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+    const progText = document.getElementById('checklistProgressText');
+    const progBar = document.getElementById('checklistProgressBar');
+    if (progText) progText.textContent = `${doneCount} / ${totalCount} Completed (${pct}%)`;
+    if (progBar) progBar.style.width = `${pct}%`;
+
+    listEl.innerHTML = items.map(item => `
+        <li class="checklist-row ${item.done ? 'done' : ''}">
+            <label class="checklist-label-wrap">
+                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+                <span class="checklist-text">${escapeHtml(item.text)}</span>
+            </label>
+            <span class="checklist-cat-badge">${escapeHtml(item.cat)}</span>
+        </li>
+    `).join('');
+}
+
+function toggleChecklistItem(id) {
+    const items = getChecklistItems().map(item =>
+        item.id === id ? Object.assign({}, item, { done: !item.done }) : item
+    );
+    localStorage.setItem('fitlife_checklist_8_v13', JSON.stringify(items));
+    renderChecklist();
+}
+
+function resetChecklistDefaults() {
+    const fresh = DEFAULT_CHECKLIST_8.map(x => Object.assign({}, x, { done: false }));
+    localStorage.setItem('fitlife_checklist_8_v13', JSON.stringify(fresh));
+    renderChecklist();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderFeedbackList();
+    renderChecklist();
+});

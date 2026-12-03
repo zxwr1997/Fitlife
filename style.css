@@ -862,3 +862,274 @@ footer {
 .saved-macro-list li:last-child {
     border-bottom: none;
 }
+
+
+/* ==========================================
+   FAQ-Feedback, Checklist & Blog Pages (v13)
+   ========================================== */
+.two-col-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 1.8rem;
+}
+
+@media (max-width: 520px) {
+    .two-col-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.faq-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1b365d;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    background-color: #f0f9ff;
+}
+
+.faq-icon {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0284c7;
+    flex-shrink: 0;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 1.1rem 1rem;
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+.form-textarea {
+    padding: 0.65rem 0.75rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: #1e293b;
+    background-color: #f8fafc;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.form-textarea:focus {
+    outline: none;
+    border-color: #0284c7;
+    background-color: #ffffff;
+}
+
+.rating-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.rating-btn {
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rating-btn.active {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+
+.recent-feedback-box {
+    margin-top: 1.3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.recent-feedback-box h3 {
+    font-size: 1rem;
+    color: #1b365d;
+    margin-bottom: 0.65rem;
+}
+
+.feedback-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.feedback-entry {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.88rem;
+}
+
+.checklist-progress-wrap {
+    margin-top: 0.9rem;
+}
+
+.checklist-progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    color: #1b365d;
+    font-size: 0.95rem;
+}
+
+.checklist-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.checklist-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #2ecc71);
+    transition: width 0.25s ease;
+}
+
+.checklist-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.checklist-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checklist-row:hover {
+    background-color: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.checklist-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: pointer;
+    flex: 1;
+}
+
+.checklist-label-wrap input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0284c7;
+    cursor: pointer;
+}
+
+.checklist-text {
+    font-size: 0.94rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.checklist-row.done .checklist-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.checklist-cat-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.6rem;
+}
+
+.blog-card {
+    background: white;
+    padding: 1.6rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+}
+
+.blog-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.blog-card h3 {
+    color: #1b365d;
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.35;
+}
+
+.blog-card-footer {
+    padding-top: 0.8rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.blog-cta-btn {
+    margin-top: 0;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.88rem;
+    background-color: #0284c7;
+}
+
+.blog-cta-btn:hover {
+    background-color: #0369a1;
+}

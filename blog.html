@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife Blog | Fitness &amp; Smart Class Booking Guides</title>
+    <meta name="description" content="Read 3 FitLife fitness and smart class booking articles with direct links to filtered class schedules or your member dashboard.">
+    <link rel="stylesheet" href="style.css?v=7">
+    <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
+    <script type="text/javascript">
+        window.YANDEX_METRIKA_ID = 114398340;
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(114398340, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114398340" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body data-page="blog">
+    <nav class="navbar">
+        <div class="logo">FitLife Gym</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Book Class</a></li>
+            <li><a href="tools.html">Fitness Tools</a></li>
+            <li><a href="faq-feedback.html">FAQ &amp; Feedback</a></li>
+            <li><a href="checklist.html">Checklist</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-banner">
+            <span class="card-tag">FitLife Journal</span>
+            <h1>FitLife <span class="kw-title">Fitness &amp; Smart Booking Blog</span></h1>
+            <p class="page-intro">
+                Three focused guides on <strong class="kw">fitness classes</strong>, <strong class="kw">online fitness class booking</strong>,
+                and <strong class="kw">smart QR code gym access</strong>—each with a direct shortcut to the matching class filter or member dashboard.
+            </p>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+            <article class="blog-card">
+                <div>
+                    <div class="blog-meta-row">
+                        <span class="card-tag">Cardio &amp; Conditioning</span>
+                        <span class="small-text">FitLife Guide #1</span>
+                    </div>
+                    <h3>High-Intensity Conditioning: How to Plan Your HIIT Workout</h3>
+                    <p class="small-text">Learn how structured HIIT intervals boost aerobic capacity and calorie burn, and check real-time seat availability before reserving your evening session.</p>
+                </div>
+                <div class="blog-card-footer">
+                    <a href="classes.html?filter=hiit" class="btn blog-cta-btn">Filter HIIT Classes &rarr;</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div>
+                    <div class="blog-meta-row">
+                        <span class="card-tag">Mobility &amp; Core</span>
+                        <span class="small-text">FitLife Guide #2</span>
+                    </div>
+                    <h3>Morning Yoga &amp; Core Pilates for Balanced Weekly Training</h3>
+                    <p class="small-text">Combine restorative morning stretching with targeted core control to support recovery and flexibility across your training week.</p>
+                </div>
+                <div class="blog-card-footer">
+                    <a href="classes.html?filter=yoga" class="btn blog-cta-btn">Filter Yoga Classes &rarr;</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div>
+                    <div class="blog-meta-row">
+                        <span class="card-tag">Smart Gym Access</span>
+                        <span class="small-text">FitLife Guide #3</span>
+                    </div>
+                    <h3>Smart Class Booking &amp; QR Turnstile Check-In in My Dashboard</h3>
+                    <p class="small-text">Keep track of reserved classes, review your saved macro plan, and pull up your QR code pass for smooth gym entrance.</p>
+                </div>
+                <div class="blog-card-footer">
+                    <a href="dashboard.html" class="btn blog-cta-btn">Go to My Dashboard &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <footer>
+        <div class="counter-bar" aria-label="Website Visitor Counters">
+            <div class="counter-item">
+                <span class="counter-label">Custom JS Counter:</span>
+                <button type="button" class="counter-pill-btn" onclick="incrementCustomCounter()" title="Click to add +1 visit locally">
+                    <strong id="customTotalVisits">0</strong> visits
+                    <span class="counter-sub">(<span id="customPageVisits">0</span> this page)</span>
+                    <span class="pill-tag">+1</span>
+                </button>
+                <button type="button" class="counter-reset-btn" onclick="resetCustomCounter()">Reset</button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">API Counter (REST API):</span>
+                <button type="button" class="counter-pill-btn api-btn" id="apiCounterBtn" onclick="hitApiCounter(true)" title="Click to send a live API request (+1 global view)">
+                    <strong id="apiGlobalVisits">Loading...</strong> global views
+                    <span class="pill-tag">+1 API</span>
+                </button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">Yandex.Metrika:</span>
+                <a class="counter-pill-link" id="yandexStatus" href="https://metrika.yandex.ru/dashboard?id=114398340" target="_blank" rel="noopener noreferrer" title="Open Yandex.Metrika Analytics Dashboard">
+                    Active (ID: 114398340) ↗
+                </a>
+            </div>
+        </div>
+        <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
+    </footer>
+
+    <script src="script.js?v=7"></script>
+</body>
+</html>

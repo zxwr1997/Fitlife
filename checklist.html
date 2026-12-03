@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout &amp; Gym Entry Checklist (8 Items) | FitLife</title>
+    <meta name="description" content="8-item pre-class and gym entry checklist with automatic strikethrough, completion count, progress bar, and one-click reset.">
+    <link rel="stylesheet" href="style.css?v=7">
+    <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
+    <script type="text/javascript">
+        window.YANDEX_METRIKA_ID = 114398340;
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(114398340, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114398340" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body data-page="checklist">
+    <nav class="navbar">
+        <div class="logo">FitLife Gym</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Book Class</a></li>
+            <li><a href="tools.html">Fitness Tools</a></li>
+            <li><a href="faq-feedback.html">FAQ &amp; Feedback</a></li>
+            <li><a href="checklist.html" class="active">Checklist</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-banner">
+            <span class="card-tag">Pre-Class &amp; Entry CheckList</span>
+            <h1>FitLife 8-Item <span class="kw-title">Workout &amp; Gym Entry Checklist</span></h1>
+            <p class="page-intro">
+                Check off each item before your <strong class="kw">gym booking</strong> session and <strong class="kw">smart QR code gym access</strong> check-in.
+                Checked items automatically strike through, update the completion counter and progress bar, and save in your browser.
+            </p>
+            <div class="checklist-progress-wrap">
+                <div class="checklist-progress-meta">
+                    <strong id="checklistProgressText">0 / 8 Completed (0%)</strong>
+                    <div class="checklist-actions-inline">
+                        <button type="button" class="filter-btn" onclick="resetChecklistDefaults()">One-Click Reset</button>
+                    </div>
+                </div>
+                <div class="checklist-bar-track">
+                    <div class="checklist-bar-fill" id="checklistProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <section class="tool-card" aria-labelledby="checklistHeading">
+            <div class="tool-header">
+                <span class="card-tag">8 Preparation Items</span>
+                <h2 id="checklistHeading">Pre-Class &amp; Gym Entry Checklist</h2>
+                <p class="tool-subtitle">Tap any checkbox or item row to toggle completion; click <strong>One-Click Reset</strong> anytime to clear all checks.</p>
+            </div>
+
+            <ul id="workoutChecklist" class="checklist-items"></ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="counter-bar" aria-label="Website Visitor Counters">
+            <div class="counter-item">
+                <span class="counter-label">Custom JS Counter:</span>
+                <button type="button" class="counter-pill-btn" onclick="incrementCustomCounter()" title="Click to add +1 visit locally">
+                    <strong id="customTotalVisits">0</strong> visits
+                    <span class="counter-sub">(<span id="customPageVisits">0</span> this page)</span>
+                    <span class="pill-tag">+1</span>
+                </button>
+                <button type="button" class="counter-reset-btn" onclick="resetCustomCounter()">Reset</button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">API Counter (REST API):</span>
+                <button type="button" class="counter-pill-btn api-btn" id="apiCounterBtn" onclick="hitApiCounter(true)" title="Click to send a live API request (+1 global view)">
+                    <strong id="apiGlobalVisits">Loading...</strong> global views
+                    <span class="pill-tag">+1 API</span>
+                </button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">Yandex.Metrika:</span>
+                <a class="counter-pill-link" id="yandexStatus" href="https://metrika.yandex.ru/dashboard?id=114398340" target="_blank" rel="noopener noreferrer" title="Open Yandex.Metrika Analytics Dashboard">
+                    Active (ID: 114398340) ↗
+                </a>
+            </div>
+        </div>
+        <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
+    </footer>
+
+    <script src="script.js?v=7"></script>
+</body>
+</html>
