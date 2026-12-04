@@ -1133,3 +1133,10 @@ footer {
 .blog-cta-btn:hover {
     background-color: #0369a1;
 }
+
+.blog-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+}
