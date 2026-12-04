@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3: HIIT Booking Rules & QR Check-In Detail | FitLife</title>
+    <meta name="description" content="Level 3 grandchild page with detailed specification of HIIT seat reservation logic, localStorage state persistence, and QR turnstile pass verification.">
+    <link rel="stylesheet" href="style.css?v=10">
+    <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
+    <script type="text/javascript">
+        window.YANDEX_METRIKA_ID = 114398340;
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(114398340, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114398340" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body data-page="topic-booking-hiit-detail">
+    <nav class="navbar">
+        <div class="logo">FitLife Gym</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Book Class</a></li>
+            <li><a href="tools.html">Fitness Tools</a></li>
+            <li><a href="faq-feedback.html">FAQ &amp; Feedback</a></li>
+            <li><a href="checklist.html">Checklist</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> <span>/</span> <a href="blog.html">Level 1: Topic Hub</a> <span>/</span> <a href="topic-booking-hiit.html">Level 2: HIIT Filtering</a> <span>/</span> <strong>Level 3: Booking &amp; QR Detail</strong>
+        </nav>
+
+        <div class="page-banner">
+            <span class="card-tag">Topic 1 • Level 3 Grandchild Page (Detailed Specification)</span>
+            <h1>HIIT Seat Reservation &amp; <span class="kw-title">QR Check-In Specification</span></h1>
+            <p class="page-intro">This <strong>Level 3 grandchild page</strong> provides the deepest technical and operational details for HIIT class reservations, seat decrement behavior, and Dashboard QR pass verification.</p>
+            <div class="cluster-action-row">
+                <a href="topic-booking-hiit.html" class="btn blog-cta-btn">&larr; Back to Level 2 (HIIT Filtering)</a> <a href="blog.html#topic-booking" class="filter-btn">&uarr; Back to Level 1 Hub</a> <a href="dashboard.html" class="inline-link">Open My Dashboard &rarr;</a>
+            </div>
+        </div>
+
+        
+        <div class="tool-card">
+            <div class="tool-header">
+                <span class="card-tag">Level 3 Granular Breakdown</span>
+                <h2>End-to-End Reservation &amp; Turnstile Rules</h2>
+                <p class="tool-subtitle">Every step from clicking Reserve Seat on <code>classes.html</code> to scanning your digital QR code on <code>dashboard.html</code>:</p>
+            </div>
+            <ul class="saved-macro-list">
+                <li><strong>Step 1 — Duplicate Guard:</strong> Checks <code>localStorage</code> key <code>fitlife_bookings</code> by class ID so the same member cannot reserve the same session twice.</li>
+                <li><strong>Step 2 — Real-Time Seat Decrement:</strong> Reduces available seat count immediately upon confirmation and updates the card state to Sold Out at 0 seats.</li>
+                <li><strong>Step 3 — Dashboard Confirmation:</strong> Syncs class name, start time, and a green <em>Confirmed</em> badge in My Upcoming Gym Bookings.</li>
+                <li><strong>Step 4 — Smart QR Code Gym Access:</strong> Displays the member token QR code on My Dashboard for contactless gate entry.</li>
+            </ul>
+            <div class="cluster-action-row" style="margin-top:1.2rem;">
+                <a href="topic-booking-hiit.html" class="btn blog-cta-btn">&larr; Return to Level 2 Child Page</a>
+                <a href="blog.html#topic-booking" class="inline-link">&uarr; Return to Level 1 Cornerstone Hub</a>
+            </div>
+        </div>
+    
+    </div>
+
+    <footer>
+        <div class="counter-bar" aria-label="Website Visitor Counters">
+            <div class="counter-item">
+                <span class="counter-label">Custom JS Counter:</span>
+                <button type="button" class="counter-pill-btn" onclick="incrementCustomCounter()" title="Click to add +1 visit locally">
+                    <strong id="customTotalVisits">0</strong> visits
+                    <span class="counter-sub">(<span id="customPageVisits">0</span> this page)</span>
+                    <span class="pill-tag">+1</span>
+                </button>
+                <button type="button" class="counter-reset-btn" onclick="resetCustomCounter()">Reset</button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">API Counter (REST API):</span>
+                <button type="button" class="counter-pill-btn api-btn" id="apiCounterBtn" onclick="hitApiCounter(true)" title="Click to send a live API request (+1 global view)">
+                    <strong id="apiGlobalVisits">Loading...</strong> global views
+                    <span class="pill-tag">+1 API</span>
+                </button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">Yandex.Metrika:</span>
+                <a class="counter-pill-link" id="yandexStatus" href="https://metrika.yandex.ru/dashboard?id=114398340" target="_blank" rel="noopener noreferrer" title="Open Yandex.Metrika Analytics Dashboard">
+                    Active (ID: 114398340) ↗
+                </a>
+            </div>
+        </div>
+        <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
+    </footer>
+
+    <script src="script.js?v=10"></script>
+</body>
+</html>

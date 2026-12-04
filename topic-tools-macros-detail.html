@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3: Macro Formulas & Timer Audio Specs | FitLife</title>
+    <meta name="description" content="Level 3 grandchild page detailing Mifflin-St Jeor BMR/TDEE equations, food portion conversions, Dashboard storage, and Web Audio timer logic.">
+    <link rel="stylesheet" href="style.css?v=10">
+    <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
+    <script type="text/javascript">
+        window.YANDEX_METRIKA_ID = 114398340;
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(114398340, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114398340" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body data-page="topic-tools-macros-detail">
+    <nav class="navbar">
+        <div class="logo">FitLife Gym</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Book Class</a></li>
+            <li><a href="tools.html">Fitness Tools</a></li>
+            <li><a href="faq-feedback.html">FAQ &amp; Feedback</a></li>
+            <li><a href="checklist.html">Checklist</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> <span>/</span> <a href="blog.html">Level 1: Topic Hub</a> <span>/</span> <a href="topic-tools-macros.html">Level 2: Macros &amp; Timer</a> <span>/</span> <strong>Level 3: Formulas &amp; Sync Detail</strong>
+        </nav>
+
+        <div class="page-banner">
+            <span class="card-tag">Topic 2 • Level 3 Grandchild Page (Detailed Specification)</span>
+            <h1>Macro Equations, Food Portions &amp; <span class="kw-title">Dashboard Sync Specs</span></h1>
+            <p class="page-intro">This <strong>Level 3 grandchild page</strong> documents the exact nutritional formulas, food portion conversions, and browser storage mechanism used by FitLife’s fitness utilities.</p>
+            <div class="cluster-action-row">
+                <a href="topic-tools-macros.html" class="btn blog-cta-btn">&larr; Back to Level 2 (Macros &amp; Timer)</a> <a href="blog.html#topic-tools-prep" class="filter-btn">&uarr; Back to Level 1 Hub</a> <a href="dashboard.html" class="inline-link">View Saved Macros on Dashboard &rarr;</a>
+            </div>
+        </div>
+
+        
+        <div class="tool-card">
+            <div class="tool-header">
+                <span class="card-tag">Level 3 Granular Breakdown</span>
+                <h2>Calculation Formulas &amp; Data Persistence</h2>
+                <p class="tool-subtitle">Exact logic powering <code>calculateMacros()</code> and <code>startIntervalTimer()</code>:</p>
+            </div>
+            <ul class="saved-macro-list">
+                <li><strong>BMR &amp; TDEE:</strong> Uses the Mifflin-St Jeor equation multiplied by activity factor (1.2 to 1.725), adjusted by -400 kcal (Fat Loss) or +300 kcal (Muscle Gain).</li>
+                <li><strong>Macro Split &amp; Food Equivalents:</strong> Protein is set at 1.8 g/kg (converted to chicken breast grams), healthy fats at 25% of calories, and remaining calories to carbs (converted to cooked rice grams).</li>
+                <li><strong>Dashboard Sync:</strong> Clicking <em>Save Plan to My Dashboard</em> writes JSON to <code>fitlife_saved_macros</code> so My Dashboard renders your target automatically.</li>
+                <li><strong>Web Audio Countdown:</strong> Synthesizes 660 Hz countdown beeps in the final 3 seconds and 980 Hz / 523 Hz phase transition tones.</li>
+            </ul>
+            <div class="cluster-action-row" style="margin-top:1.2rem;">
+                <a href="topic-tools-macros.html" class="btn blog-cta-btn">&larr; Return to Level 2 Child Page</a>
+                <a href="blog.html#topic-tools-prep" class="inline-link">&uarr; Return to Level 1 Cornerstone Hub</a>
+            </div>
+        </div>
+    
+    </div>
+
+    <footer>
+        <div class="counter-bar" aria-label="Website Visitor Counters">
+            <div class="counter-item">
+                <span class="counter-label">Custom JS Counter:</span>
+                <button type="button" class="counter-pill-btn" onclick="incrementCustomCounter()" title="Click to add +1 visit locally">
+                    <strong id="customTotalVisits">0</strong> visits
+                    <span class="counter-sub">(<span id="customPageVisits">0</span> this page)</span>
+                    <span class="pill-tag">+1</span>
+                </button>
+                <button type="button" class="counter-reset-btn" onclick="resetCustomCounter()">Reset</button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">API Counter (REST API):</span>
+                <button type="button" class="counter-pill-btn api-btn" id="apiCounterBtn" onclick="hitApiCounter(true)" title="Click to send a live API request (+1 global view)">
+                    <strong id="apiGlobalVisits">Loading...</strong> global views
+                    <span class="pill-tag">+1 API</span>
+                </button>
+            </div>
+            <div class="counter-item">
+                <span class="counter-label">Yandex.Metrika:</span>
+                <a class="counter-pill-link" id="yandexStatus" href="https://metrika.yandex.ru/dashboard?id=114398340" target="_blank" rel="noopener noreferrer" title="Open Yandex.Metrika Analytics Dashboard">
+                    Active (ID: 114398340) ↗
+                </a>
+            </div>
+        </div>
+        <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
+    </footer>
+
+    <script src="script.js?v=10"></script>
+</body>
+</html>

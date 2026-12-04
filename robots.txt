@@ -9,6 +9,14 @@ Allow: /Fitlife/tools.html
 Allow: /Fitlife/faq-feedback.html
 Allow: /Fitlife/checklist.html
 Allow: /Fitlife/blog.html
+Allow: /Fitlife/topic-booking-hiit.html
+Allow: /Fitlife/topic-booking-hiit-detail.html
+Allow: /Fitlife/topic-booking-yoga.html
+Allow: /Fitlife/topic-booking-yoga-detail.html
+Allow: /Fitlife/topic-tools-macros.html
+Allow: /Fitlife/topic-tools-macros-detail.html
+Allow: /Fitlife/topic-tools-prep.html
+Allow: /Fitlife/topic-tools-prep-detail.html
 Allow: /Fitlife/dashboard.html
 Allow: /Fitlife/style.css
 Allow: /Fitlife/script.js
