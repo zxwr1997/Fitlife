@@ -1140,3 +1140,50 @@ footer {
     align-items: center;
     gap: 0.65rem 1rem;
 }
+
+.cluster-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.cluster-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.6rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.cluster-pillar-card {
+    background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+    border-left: 5px solid #0284c7;
+    border-radius: 10px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.3rem;
+}
+
+.cluster-pillar-card h2 {
+    color: #1b365d;
+    font-size: 1.4rem;
+    margin: 0.35rem 0 0.55rem;
+}
+
+.cluster-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.2rem;
+    margin-top: 0.9rem;
+}
+
+.cluster-subtopics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+}
+
+.subtopic-card {
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}

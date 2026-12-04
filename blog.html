@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitLife Blog | Online Class Booking &amp; Fitness Tools Guides</title>
-    <meta name="description" content="Explore FitLife topic guides on Online Class Booking &amp; Class Filtering and Fitness Tools &amp; Workout Prep with direct links to classes, tools, checklist, and dashboard.">
-    <link rel="stylesheet" href="style.css?v=8">
+    <title>FitLife Topic Clusters | Online Class Booking &amp; Fitness Tools Guides</title>
+    <meta name="description" content="Explore FitLife topic clusters for Online Class Booking &amp; Class Filtering and Fitness Tools &amp; Workout Prep, structured from general pillar overviews to specific subtopics with internal links.">
+    <link rel="stylesheet" href="style.css?v=9">
     <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
     <script type="text/javascript">
         window.YANDEX_METRIKA_ID = 114398340;
@@ -40,67 +40,140 @@
     </nav>
 
     <div class="container">
-        <div class="page-banner">
-            <span class="card-tag">FitLife Topic Hub &amp; Journal</span>
-            <h1>FitLife <span class="kw-title">Online Class Booking</span> &amp; <span class="kw-title">Fitness Tools Blog</span></h1>
+        <div class="page-banner" id="topic-top">
+            <span class="card-tag">SEO Topic Cluster Architecture</span>
+            <h1>FitLife <span class="kw-title">Online Class Booking</span> &amp; <span class="kw-title">Fitness Tools</span> Topic Clusters</h1>
             <p class="page-intro">
-                Structured around two core <strong class="kw">FitLife</strong> topic pillars—<strong class="kw">Online Class Booking &amp; Class Filtering</strong>
-                and <strong class="kw">Fitness Tools &amp; Workout Prep</strong>—with direct links from guides to filtered schedules, interactive calculators,
-                the 8-item checklist, and <strong class="kw">My Dashboard</strong>.
+                Organized into two focused topic clusters—<strong class="kw">Online Class Booking &amp; Class Filtering</strong>
+                and <strong class="kw">Fitness Tools &amp; Workout Prep</strong>—each moving from a general pillar overview to specific
+                subtopic guides and linked pages across the site.
             </p>
-            <div class="filter-bar" role="group" aria-label="Filter Blog Guides by Topic">
-                <button type="button" class="filter-btn active" onclick="filterBlogTopic('all', this)">All Guides (3)</button>
+            <div class="filter-bar" role="group" aria-label="Filter Topic Clusters">
+                <button type="button" class="filter-btn active" onclick="filterBlogTopic('all', this)">All Topic Clusters (2)</button>
                 <button type="button" class="filter-btn" onclick="filterBlogTopic('booking', this)">Topic 1: Online Class Booking</button>
                 <button type="button" class="filter-btn" onclick="filterBlogTopic('tools-prep', this)">Topic 2: Fitness Tools &amp; Prep</button>
             </div>
         </div>
 
-        <div class="blog-grid" id="blogGrid">
-            <article class="blog-card" data-topic="booking">
-                <div>
+        <div class="cluster-stack" id="blogGrid">
+            <!-- Topic Cluster 1 -->
+            <section class="cluster-section" id="topic-booking" data-topic="booking" aria-labelledby="t1Heading">
+                <div class="cluster-pillar-card">
                     <div class="blog-meta-row">
-                        <span class="card-tag">Topic 1 • Class Filtering</span>
-                        <span class="small-text">Pillar Guide #1</span>
+                        <span class="card-tag">Topic Cluster 01 • General Pillar</span>
+                        <span class="small-text">Parent Topic</span>
                     </div>
-                    <h3>High-Intensity Conditioning: How to Plan Your HIIT Workout</h3>
-                    <p class="small-text">Learn how structured HIIT intervals boost conditioning, filter live HIIT sessions by seat availability, and check your pass or reservations in My Dashboard.</p>
+                    <h2 id="t1Heading">Online Class Booking &amp; Class Filtering</h2>
+                    <p class="small-text">
+                        General overview of how members browse available studio classes, filter sessions by training style and open seats,
+                        confirm reservations, and access their entry pass or support answers.
+                    </p>
+                    <div class="cluster-action-row">
+                        <a href="classes.html" class="btn blog-cta-btn">Open Full Class Schedule &rarr;</a>
+                        <a href="#topic-top" class="inline-link">Back to Topic Hub &uarr;</a>
+                    </div>
                 </div>
-                <div class="blog-card-footer blog-links-row">
-                    <a href="classes.html?filter=hiit" class="btn blog-cta-btn">Filter HIIT Classes &rarr;</a>
-                    <a href="dashboard.html" class="inline-link">My Dashboard &rarr;</a>
-                </div>
-            </article>
 
-            <article class="blog-card" data-topic="booking">
-                <div>
-                    <div class="blog-meta-row">
-                        <span class="card-tag">Topic 1 • Mobility &amp; Booking</span>
-                        <span class="small-text">Pillar Guide #2</span>
-                    </div>
-                    <h3>Morning Yoga &amp; Core Pilates for Balanced Weekly Training</h3>
-                    <p class="small-text">Combine restorative morning yoga and core control across your week, jump straight into filtered yoga classes, or review booking &amp; trainer FAQs.</p>
-                </div>
-                <div class="blog-card-footer blog-links-row">
-                    <a href="classes.html?filter=yoga" class="btn blog-cta-btn">Filter Yoga Classes &rarr;</a>
-                    <a href="faq-feedback.html" class="inline-link">FAQ &amp; Feedback &rarr;</a>
-                </div>
-            </article>
+                <div class="cluster-subtopics-grid">
+                    <article class="blog-card subtopic-card">
+                        <div>
+                            <div class="blog-meta-row">
+                                <span class="card-tag">Specific Subtopic 1A</span>
+                                <span class="small-text">Cardio &amp; Conditioning</span>
+                            </div>
+                            <h3>High-Intensity Conditioning: How to Plan Your HIIT Workout</h3>
+                            <p class="small-text">
+                                Detailed guide on pacing high-intensity intervals, checking live seat availability for HIIT sessions,
+                                and viewing confirmed bookings or QR entry on My Dashboard.
+                            </p>
+                        </div>
+                        <div class="blog-card-footer blog-links-row">
+                            <a href="classes.html?filter=hiit" class="btn blog-cta-btn">Filter HIIT Classes &rarr;</a>
+                            <a href="dashboard.html" class="inline-link">My Dashboard &rarr;</a>
+                            <a href="#t1Heading" class="inline-link">Pillar Overview &uarr;</a>
+                        </div>
+                    </article>
 
-            <article class="blog-card" data-topic="tools-prep">
-                <div>
+                    <article class="blog-card subtopic-card">
+                        <div>
+                            <div class="blog-meta-row">
+                                <span class="card-tag">Specific Subtopic 1B</span>
+                                <span class="small-text">Mobility &amp; Core</span>
+                            </div>
+                            <h3>Morning Yoga &amp; Core Pilates for Balanced Weekly Training</h3>
+                            <p class="small-text">
+                                Detailed guide on combining morning yoga mobility and Pilates core control across weekly schedules,
+                                filtering yoga classes, and checking trainer or booking FAQs.
+                            </p>
+                        </div>
+                        <div class="blog-card-footer blog-links-row">
+                            <a href="classes.html?filter=yoga" class="btn blog-cta-btn">Filter Yoga Classes &rarr;</a>
+                            <a href="faq-feedback.html" class="inline-link">FAQ &amp; Feedback &rarr;</a>
+                            <a href="#t1Heading" class="inline-link">Pillar Overview &uarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Topic Cluster 2 -->
+            <section class="cluster-section" id="topic-tools-prep" data-topic="tools-prep" aria-labelledby="t2Heading">
+                <div class="cluster-pillar-card">
                     <div class="blog-meta-row">
-                        <span class="card-tag">Topic 2 • Tools &amp; Prep</span>
-                        <span class="small-text">Pillar Guide #3</span>
+                        <span class="card-tag">Topic Cluster 02 • General Pillar</span>
+                        <span class="small-text">Parent Topic</span>
                     </div>
-                    <h3>Daily Macros, HIIT Timer &amp; 8-Item Workout Prep Workflow</h3>
-                    <p class="small-text">Calculate daily calories and macros, run preset interval timers, check off your 8-item gym entry checklist, and sync targets in My Dashboard.</p>
+                    <h2 id="t2Heading">Fitness Tools &amp; Workout Prep</h2>
+                    <p class="small-text">
+                        General overview of pre-workout and training-day preparation on FitLife—combining nutrition targets,
+                        interval pacing tools, an 8-item entry checklist, and saved member targets.
+                    </p>
+                    <div class="cluster-action-row">
+                        <a href="tools.html" class="btn blog-cta-btn">Open Fitness Tools Hub &rarr;</a>
+                        <a href="#topic-top" class="inline-link">Back to Topic Hub &uarr;</a>
+                    </div>
                 </div>
-                <div class="blog-card-footer blog-links-row">
-                    <a href="tools.html#macro-tool" class="btn blog-cta-btn">Open Macro &amp; Timer Tools &rarr;</a>
-                    <a href="checklist.html" class="inline-link">8-Item Checklist &rarr;</a>
-                    <a href="dashboard.html" class="inline-link">My Dashboard &rarr;</a>
+
+                <div class="cluster-subtopics-grid">
+                    <article class="blog-card subtopic-card">
+                        <div>
+                            <div class="blog-meta-row">
+                                <span class="card-tag">Specific Subtopic 2A</span>
+                                <span class="small-text">Nutrition &amp; Interval Pacing</span>
+                            </div>
+                            <h3>Daily Calorie &amp; Macro Calculator + HIIT Interval Timer</h3>
+                            <p class="small-text">
+                                Specific workflow for calculating daily calories, protein, carbs, and fats with food equivalents,
+                                running work/rest timer presets, and saving targets to My Dashboard.
+                            </p>
+                        </div>
+                        <div class="blog-card-footer blog-links-row">
+                            <a href="tools.html#macro-tool" class="btn blog-cta-btn">Macro Calculator &rarr;</a>
+                            <a href="tools.html#interval-tool" class="inline-link">HIIT Timer &rarr;</a>
+                            <a href="dashboard.html" class="inline-link">My Dashboard &rarr;</a>
+                            <a href="#t2Heading" class="inline-link">Pillar Overview &uarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card subtopic-card">
+                        <div>
+                            <div class="blog-meta-row">
+                                <span class="card-tag">Specific Subtopic 2B</span>
+                                <span class="small-text">Pre-Class Readiness</span>
+                            </div>
+                            <h3>8-Item Workout &amp; Gym Entry Checklist Workflow</h3>
+                            <p class="small-text">
+                                Specific pre-arrival steps covering seat reservation, QR pass readiness, shoes, water bottle,
+                                yoga/Pilates gear, and early arrival before heading to class.
+                            </p>
+                        </div>
+                        <div class="blog-card-footer blog-links-row">
+                            <a href="checklist.html" class="btn blog-cta-btn">Open 8-Item Checklist &rarr;</a>
+                            <a href="classes.html" class="inline-link">Book Class &rarr;</a>
+                            <a href="#t2Heading" class="inline-link">Pillar Overview &uarr;</a>
+                        </div>
+                    </article>
                 </div>
-            </article>
+            </section>
         </div>
     </div>
 
@@ -132,6 +205,6 @@
         <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
     </footer>
 
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>

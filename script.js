@@ -617,8 +617,8 @@ document.addEventListener('DOMContentLoaded', () => {
 function filterBlogTopic(topic, btnEl) {
     document.querySelectorAll('.page-banner .filter-btn').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
-    document.querySelectorAll('#blogGrid .blog-card').forEach(card => {
-        const cardTopic = card.getAttribute('data-topic');
-        card.style.display = (topic === 'all' || cardTopic === topic) ? '' : 'none';
+    document.querySelectorAll('#blogGrid .cluster-section').forEach(section => {
+        const sectionTopic = section.getAttribute('data-topic');
+        section.style.display = (topic === 'all' || sectionTopic === topic) ? '' : 'none';
     });
 }
