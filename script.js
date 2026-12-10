@@ -622,3 +622,175 @@ function filterBlogTopic(topic, btnEl) {
         section.style.display = (topic === 'all' || sectionTopic === topic) ? '' : 'none';
     });
 }
+
+
+// ==========================================
+// 10. Geo-IP & Region Group Localization (v18)
+// ==========================================
+const REGION_CONFIGS = {
+    global: {
+        code: 'global',
+        flag: '🌐',
+        name: 'Global / Default',
+        groupLabel: 'Default Region Group',
+        notice: 'Showing standard global fitness timetable, macro guidance, and studio options.',
+        hiddenClassCategories: [],
+        promoNote: 'All standard FitLife studio classes and nutrition presets are available.'
+    },
+    india: {
+        code: 'india',
+        flag: '🇮🇳',
+        name: 'India (Single Country)',
+        groupLabel: 'South Asia / Vegetarian-Friendly Group',
+        notice: 'Localized for India: vegetarian-friendly protein swaps highlighted and regional studio availability applied.',
+        hiddenClassCategories: [],
+        promoNote: 'Vegetarian protein sources (paneer, lentils, tofu, chickpeas) are emphasized alongside standard macro targets.'
+    },
+    eu_group: {
+        code: 'eu_group',
+        flag: '🇪🇺',
+        name: 'EU & UK Group (Multi-Country)',
+        groupLabel: 'European Region Group',
+        notice: 'Localized for EU/UK country group: metric training units (kg/cm/kcal) and GDPR-aligned local browser storage active.',
+        hiddenClassCategories: [],
+        promoNote: 'Metric units and local browser storage (localStorage) are active for this country group.'
+    },
+    apac_group: {
+        code: 'apac_group',
+        flag: '🌏',
+        name: 'APAC Group (Multi-Country)',
+        groupLabel: 'Asia-Pacific Morning Session Group',
+        notice: 'Localized for APAC country group: morning & midday studio sessions prioritized for Asia-Pacific time zones.',
+        hiddenClassCategories: ['hiit'],
+        promoNote: 'Evening peak slot (HIIT Extreme 06:00 PM) is filtered out for this APAC country group.'
+    }
+};
+
+function getCurrentRegionKey() {
+    const saved = localStorage.getItem('fitlife_region_v18');
+    return (saved && REGION_CONFIGS[saved]) ? saved : 'global';
+}
+
+function setRegionGroup(regionKey, shouldPersist = true) {
+    const key = REGION_CONFIGS[regionKey] ? regionKey : 'global';
+    if (shouldPersist) {
+        localStorage.setItem('fitlife_region_v18', key);
+    }
+    const cfg = REGION_CONFIGS[key];
+
+    const selectEl = document.getElementById('geoRegionSelect');
+    if (selectEl && selectEl.value !== key) {
+        selectEl.value = key;
+    }
+
+    const badgeEl = document.getElementById('geoDetectedBadge');
+    if (badgeEl) {
+        badgeEl.textContent = `${cfg.flag} ${cfg.name} • ${cfg.groupLabel}`;
+    }
+
+    const noticeEl = document.getElementById('geoNoticeText');
+    if (noticeEl) {
+        noticeEl.textContent = cfg.notice;
+    }
+
+    // Re-render classes if on classes page so country-group visibility rules apply
+    if (document.getElementById('classList')) {
+        renderClasses(activeFilter);
+    }
+
+    // Update macro food note if on tools page
+    const chickenSub = document.getElementById('resChicken');
+    if (chickenSub && key === 'india') {
+        const protText = document.getElementById('resProtein')?.textContent || '122 g';
+        const gVal = parseInt(protText, 10) || 122;
+        chickenSub.textContent = `≈ ${Math.round((gVal / 18) * 100)}g paneer/dal or ${Math.round((gVal / 20) * 100)}g chicken`;
+    }
+}
+
+async function detectGeoIpRegion() {
+    const saved = localStorage.getItem('fitlife_region_v18');
+    if (saved && REGION_CONFIGS[saved]) {
+        setRegionGroup(saved, false);
+        return;
+    }
+
+    const statusEl = document.getElementById('geoIpSource');
+    try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 3500);
+        const resp = await fetch('https://ipapi.co/json/', { signal: controller.signal, cache: 'no-store' });
+        clearTimeout(tid);
+        if (!resp.ok) throw new Error('Geo-IP lookup failed');
+        const info = await resp.json();
+        const cc = String(info.country_code || '').toUpperCase();
+        const euSet = new Set(['DE','FR','IT','ES','NL','BE','AT','PL','SE','FI','DK','IE','PT','CZ','GR','HU','RO','BG','SK','SI','HR','EE','LV','LT','CY','LU','MT','GB']);
+        const apacSet = new Set(['JP','KR','SG','AU','NZ','TH','VN','MY','ID','PH']);
+
+        let mapped = 'global';
+        if (cc === 'IN') mapped = 'india';
+        else if (euSet.has(cc)) mapped = 'eu_group';
+        else if (apacSet.has(cc)) mapped = 'apac_group';
+
+        if (statusEl) {
+            statusEl.textContent = `IP Country: ${cc || 'Unknown'}${info.country_name ? ' (' + info.country_name + ')' : ''}`;
+        }
+        setRegionGroup(mapped, false);
+    } catch (e) {
+        if (statusEl) {
+            statusEl.textContent = 'IP Lookup Fallback: Global Group';
+        }
+        setRegionGroup('global', false);
+    }
+}
+
+// Enhance renderClasses to honor country-group hidden categories
+const _origRenderClasses = renderClasses;
+renderClasses = function(filter = activeFilter) {
+    const classList = document.getElementById('classList');
+    if (!classList) return;
+
+    activeFilter = filter;
+    const regionKey = getCurrentRegionKey();
+    const hiddenCats = (REGION_CONFIGS[regionKey] && REGION_CONFIGS[regionKey].hiddenClassCategories) || [];
+
+    const filtered = classesData.filter(cls => {
+        if (hiddenCats.includes(cls.category)) return false;
+        return filter === 'all' ? true : cls.category === filter;
+    });
+
+    classList.innerHTML = '';
+    if (filtered.length === 0) {
+        classList.innerHTML = '<div class="card"><p class="small-text">No sessions available under this filter for the selected country/region group.</p></div>';
+        return;
+    }
+
+    filtered.forEach(cls => {
+        const isFull = cls.available === 0;
+        const tagsHtml = cls.keywords
+            .map(kw => `<span class="class-kw-tag">${kw}</span>`)
+            .join('');
+
+        classList.innerHTML += `
+            <div class="class-card">
+                <div>
+                    <div class="class-kw-tags">${tagsHtml}</div>
+                    <h3>${cls.name}</h3>
+                    <div class="meta">
+                        <p>🕒 ${cls.time}</p>
+                        <p>👤 Trainer: ${cls.trainer}</p>
+                        <p>🎟️ Seats: ${cls.available} / ${cls.capacity}</p>
+                    </div>
+                </div>
+                <button class="btn" style="background-color: ${isFull ? '#95a5a6' : '#2ecc71'}"
+                    ${isFull ? 'disabled' : ''}
+                    onclick="bookClass('${cls.id}', '${cls.name}', '${cls.time}')">
+                    ${isFull ? 'Sold Out' : 'Reserve Seat'}
+                </button>
+            </div>
+        `;
+    });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    detectGeoIpRegion();
+});

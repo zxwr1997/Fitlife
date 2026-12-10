@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitLife Gym | Online Fitness Class Booking, Macro Calculator &amp; Cloud Platform</title>
     <meta name="description" content="Book gym classes online with FitLife, calculate daily macros and calorie targets, and use our interactive HIIT &amp; rest interval timer. Smart QR code gym access included.">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
     <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
     <script type="text/javascript">
         window.YANDEX_METRIKA_ID = 114398340;
@@ -38,6 +38,24 @@
             <li><a href="dashboard.html">My Dashboard</a></li>
         </ul>
     </nav>
+    <div class="geo-bar" role="region" aria-label="Geo-IP & Country Group Localization">
+        <div class="geo-bar-inner">
+            <div class="geo-meta">
+                <span class="geo-badge" id="geoDetectedBadge">🌐 Global / Default • Default Region Group</span>
+                <span class="geo-ip-tag" id="geoIpSource">Geo-IP Ready</span>
+                <span class="geo-notice" id="geoNoticeText">Showing standard global fitness timetable, macro guidance, and studio options.</span>
+            </div>
+            <div class="geo-switcher">
+                <label for="geoRegionSelect">Country / Group:</label>
+                <select id="geoRegionSelect" onchange="setRegionGroup(this.value, true)">
+                    <option value="global">Global Default</option>
+                    <option value="india">India (Single Country Rule)</option>
+                    <option value="eu_group">EU &amp; UK (Country Group Rule)</option>
+                    <option value="apac_group">APAC Group (Country Group Rule)</option>
+                </select>
+            </div>
+        </div>
+    </div>
 
     <header class="hero">
         <div class="hero-content">
@@ -183,6 +201,6 @@
         <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
     </footer>
 
-    <script src="script.js?v=11"></script>
+    <script src="script.js?v=12"></script>
 </body>
 </html>

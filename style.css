@@ -1215,3 +1215,79 @@ footer {
 .breadcrumb-nav strong {
     color: #1b365d;
 }
+
+
+/* ==========================================
+   Geo-IP & Country Group Localization Bar (v18)
+   ========================================== */
+.geo-bar {
+    background-color: #eef6ff;
+    border-bottom: 1px solid #bae6fd;
+    padding: 0.6rem 2rem;
+    color: #1b365d;
+    font-size: 0.86rem;
+}
+
+.geo-bar-inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem 1rem;
+}
+
+.geo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    flex: 1 1 540px;
+}
+
+.geo-badge {
+    font-weight: 700;
+    color: #0369a1;
+    background-color: #ffffff;
+    border: 1px solid #7dd3fc;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.geo-ip-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    background-color: #e2e8f0;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+}
+
+.geo-notice {
+    color: #334155;
+    font-size: 0.84rem;
+}
+
+.geo-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.geo-switcher label {
+    font-weight: 700;
+    color: #1b365d;
+    font-size: 0.82rem;
+}
+
+.geo-switcher select {
+    padding: 0.32rem 0.6rem;
+    border-radius: 7px;
+    border: 1.5px solid #0284c7;
+    background-color: #ffffff;
+    color: #1b365d;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
