@@ -625,7 +625,7 @@ function filterBlogTopic(topic, btnEl) {
 
 
 // ==========================================
-// 10. Geo-IP & Region Group Localization (v19 - Prominent Changes)
+// 10. Auto Geo-IP Detection & Region Group Localization (v20)
 // ==========================================
 const REGION_CONFIGS = {
     global: {
@@ -679,7 +679,7 @@ const REGION_CONFIGS = {
 };
 
 function getCurrentRegionKey() {
-    const saved = localStorage.getItem('fitlife_region_v19');
+    const saved = localStorage.getItem('fitlife_region_v20');
     return (saved && REGION_CONFIGS[saved]) ? saved : 'global';
 }
 
@@ -702,7 +702,6 @@ function applyRegionToDom(regionKey) {
         noticeEl.textContent = cfg.notice;
     }
 
-    // 1) Prominent Hero headline & subtitle change on Home page
     const heroH1 = document.querySelector('.hero-content h1');
     if (heroH1) {
         heroH1.innerHTML = cfg.heroTitleHtml;
@@ -712,7 +711,6 @@ function applyRegionToDom(regionKey) {
         heroSub.innerHTML = cfg.heroSubHtml;
     }
 
-    // 2) Prominent region callout box inside .container on pages with .page-banner
     const banner = document.querySelector('.container .page-banner');
     if (banner) {
         let box = document.getElementById('geoActiveRuleBox');
@@ -725,12 +723,10 @@ function applyRegionToDom(regionKey) {
         box.innerHTML = `<strong>Active Localization Rule (${cfg.flag} ${cfg.name}):</strong> ${cfg.promoNote} <span class="geo-pill-mini">${cfg.unitLabel}</span>`;
     }
 
-    // 3) Re-render classes on classes.html (hides HIIT Extreme for apac_group)
     if (document.getElementById('classList')) {
         renderClasses(activeFilter);
     }
 
-    // 4) Update Macro Calculator food equivalents & tip on tools.html
     const chickenSub = document.getElementById('resChicken');
     const adviceEl = document.getElementById('resClassAdvice');
     if (chickenSub) {
@@ -758,48 +754,91 @@ function applyRegionToDom(regionKey) {
 function setRegionGroup(regionKey, shouldPersist = true) {
     const key = REGION_CONFIGS[regionKey] ? regionKey : 'global';
     if (shouldPersist) {
-        localStorage.setItem('fitlife_region_v19', key);
+        localStorage.setItem('fitlife_region_v20', key);
     }
     applyRegionToDom(key);
 }
 
-async function detectGeoIpRegion() {
-    const saved = localStorage.getItem('fitlife_region_v19');
-    if (saved && REGION_CONFIGS[saved]) {
+function mapCountryCodeToRegion(cc) {
+    const code = String(cc || '').trim().toUpperCase();
+    const euSet = new Set(['DE','FR','IT','ES','NL','BE','AT','PL','SE','FI','DK','IE','PT','CZ','GR','HU','RO','BG','SK','SI','HR','EE','LV','LT','CY','LU','MT','GB']);
+    const apacSet = new Set(['JP','KR','SG','AU','NZ','TH','VN','MY','ID','PH']);
+    if (code === 'IN') return 'india';
+    if (euSet.has(code)) return 'eu_group';
+    if (apacSet.has(code)) return 'apac_group';
+    return 'global';
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 3500) {
+    const controller = new AbortController();
+    const tid = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const resp = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+        clearTimeout(tid);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return await resp.json();
+    } catch (err) {
+        clearTimeout(tid);
+        throw err;
+    }
+}
+
+async function detectGeoIpRegion(forceAutoDetect = false) {
+    const statusEl = document.getElementById('geoIpSource');
+    const saved = localStorage.getItem('fitlife_region_v20');
+    if (!forceAutoDetect && saved && REGION_CONFIGS[saved]) {
         applyRegionToDom(saved);
-        return;
     }
 
-    const statusEl = document.getElementById('geoIpSource');
-    try {
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 3500);
-        const resp = await fetch('https://ipapi.co/json/', { signal: controller.signal, cache: 'no-store' });
-        clearTimeout(tid);
-        if (!resp.ok) throw new Error('Geo-IP lookup failed');
-        const info = await resp.json();
-        const cc = String(info.country_code || '').toUpperCase();
-        const euSet = new Set(['DE','FR','IT','ES','NL','BE','AT','PL','SE','FI','DK','IE','PT','CZ','GR','HU','RO','BG','SK','SI','HR','EE','LV','LT','CY','LU','MT','GB']);
-        const apacSet = new Set(['JP','KR','SG','AU','NZ','TH','VN','MY','ID','PH']);
+    if (statusEl) {
+        statusEl.textContent = 'Detecting IP country...';
+    }
 
-        let mapped = 'global';
-        if (cc === 'IN') mapped = 'india';
-        else if (euSet.has(cc)) mapped = 'eu_group';
-        else if (apacSet.has(cc)) mapped = 'apac_group';
+    const providers = [
+        async () => {
+            const d = await fetchJsonWithTimeout('https://ipapi.co/json/', 3500);
+            return { ip: d.ip || '', cc: d.country_code || '', country: d.country_name || '' };
+        },
+        async () => {
+            const d = await fetchJsonWithTimeout('https://ipwho.is/', 3500);
+            if (d.success === false) throw new Error('ipwho.is failed');
+            return { ip: d.ip || '', cc: d.country_code || '', country: d.country || '' };
+        },
+        async () => {
+            const d = await fetchJsonWithTimeout('https://freeipapi.com/api/json/', 3500);
+            return { ip: d.ipAddress || '', cc: d.countryCode || '', country: d.countryName || '' };
+        }
+    ];
 
-        if (statusEl) {
-            statusEl.textContent = `IP Country: ${cc || 'Unknown'}${info.country_name ? ' (' + info.country_name + ')' : ''}`;
+    for (const runProvider of providers) {
+        try {
+            const loc = await runProvider();
+            if (loc && loc.cc) {
+                const mapped = mapCountryCodeToRegion(loc.cc);
+                if (statusEl) {
+                    const ipPart = loc.ip ? `${loc.ip} • ` : '';
+                    const namePart = loc.country ? ` (${loc.country})` : '';
+                    statusEl.textContent = `Auto IP: ${ipPart}${loc.cc.toUpperCase()}${namePart}`;
+                }
+                if (forceAutoDetect || !saved) {
+                    localStorage.setItem('fitlife_region_v20', mapped);
+                    applyRegionToDom(mapped);
+                }
+                return;
+            }
+        } catch (e) {
+            // Try next provider
         }
-        applyRegionToDom(mapped);
-    } catch (e) {
-        if (statusEl) {
-            statusEl.textContent = 'IP Lookup Fallback: Global Group';
-        }
+    }
+
+    if (statusEl) {
+        statusEl.textContent = 'Auto IP Unavailable • Manual Select Ready';
+    }
+    if (!saved) {
         applyRegionToDom('global');
     }
 }
 
-// Override renderClasses cleanly to honor country-group hidden categories
 renderClasses = function(filter = activeFilter) {
     const classList = document.getElementById('classList');
     if (!classList) return;
@@ -847,5 +886,5 @@ renderClasses = function(filter = activeFilter) {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    detectGeoIpRegion();
+    detectGeoIpRegion(false);
 });
