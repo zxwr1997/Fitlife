@@ -625,7 +625,7 @@ function filterBlogTopic(topic, btnEl) {
 
 
 // ==========================================
-// 10. Geo-IP & Region Group Localization (v18)
+// 10. Geo-IP & Region Group Localization (v19 - Prominent Changes)
 // ==========================================
 const REGION_CONFIGS = {
     global: {
@@ -633,49 +633,58 @@ const REGION_CONFIGS = {
         flag: '🌐',
         name: 'Global / Default',
         groupLabel: 'Default Region Group',
-        notice: 'Showing standard global fitness timetable, macro guidance, and studio options.',
+        notice: 'Global Default: Showing standard English headline, full class timetable, and standard macro units.',
+        heroTitleHtml: 'FitLife Gym: <span class="kw-hero">Online Fitness Class Booking</span> &amp; Free Workout Tools',
+        heroSubHtml: 'Book live <strong class="kw-hero-inline">fitness classes</strong>—including <strong class="kw-hero-inline">morning yoga</strong>, <strong class="kw-hero-inline">HIIT workout</strong>, and <strong class="kw-hero-inline">pilates class</strong>—or use our free <strong class="kw-hero-inline">calorie &amp; macro calculator</strong> and <strong class="kw-hero-inline">HIIT interval timer</strong>.',
         hiddenClassCategories: [],
-        promoNote: 'All standard FitLife studio classes and nutrition presets are available.'
+        unitLabel: 'Metric (kg / cm / kcal)',
+        promoNote: 'Standard Global timetable & nutrition guidance active.'
     },
     india: {
         code: 'india',
         flag: '🇮🇳',
         name: 'India (Single Country)',
-        groupLabel: 'South Asia / Vegetarian-Friendly Group',
-        notice: 'Localized for India: vegetarian-friendly protein swaps highlighted and regional studio availability applied.',
+        groupLabel: 'India Single-Country Rule',
+        notice: 'India Localized View: Headline adapted for India members, vegetarian protein swaps highlighted, and regional training banner active.',
+        heroTitleHtml: 'FitLife India: <span class="kw-hero">Morning Yoga, Pilates &amp; Class Booking</span>',
+        heroSubHtml: 'Tailored for <strong class="kw-hero-inline">India</strong> members: reserve <strong class="kw-hero-inline">morning yoga</strong> and <strong class="kw-hero-inline">pilates class</strong> sessions, plan <strong class="kw-hero-inline">vegetarian-friendly macro targets</strong> (paneer, dal, tofu), and check in with <strong class="kw-hero-inline">QR gym access</strong>.',
         hiddenClassCategories: [],
-        promoNote: 'Vegetarian protein sources (paneer, lentils, tofu, chickpeas) are emphasized alongside standard macro targets.'
+        unitLabel: 'Metric + Veg Macro Guide (g / kcal)',
+        promoNote: 'India Single-Country Rule: Vegetarian protein equivalents & yoga/pilates focus enabled.'
     },
     eu_group: {
         code: 'eu_group',
         flag: '🇪🇺',
         name: 'EU & UK Group (Multi-Country)',
-        groupLabel: 'European Region Group',
-        notice: 'Localized for EU/UK country group: metric training units (kg/cm/kcal) and GDPR-aligned local browser storage active.',
+        groupLabel: 'EU & UK Multi-Country Group',
+        notice: 'EU & UK Group View: European studio schedule & privacy-first local storage banner active across pages.',
+        heroTitleHtml: 'FitLife EU &amp; UK: <span class="kw-hero">Smart Studio Booking &amp; Workout Tools</span>',
+        heroSubHtml: 'Built for the <strong class="kw-hero-inline">EU &amp; UK country group</strong>: book <strong class="kw-hero-inline">fitness classes</strong>, track <strong class="kw-hero-inline">HIIT &amp; rest intervals</strong>, and store preferences locally in your browser.',
         hiddenClassCategories: [],
-        promoNote: 'Metric units and local browser storage (localStorage) are active for this country group.'
+        unitLabel: 'EU Metric Standard (kg / cm / kcal)',
+        promoNote: 'EU & UK Multi-Country Rule: Local-only browser storage & metric standards highlighted.'
     },
     apac_group: {
         code: 'apac_group',
         flag: '🌏',
         name: 'APAC Group (Multi-Country)',
-        groupLabel: 'Asia-Pacific Morning Session Group',
-        notice: 'Localized for APAC country group: morning & midday studio sessions prioritized for Asia-Pacific time zones.',
+        groupLabel: 'APAC Multi-Country Group',
+        notice: 'APAC Group View: Evening HIIT Extreme hidden by country-group schedule rule; morning & core sessions prioritized.',
+        heroTitleHtml: 'FitLife APAC: <span class="kw-hero">Morning &amp; Midday Fitness Classes</span>',
+        heroSubHtml: 'Localized for <strong class="kw-hero-inline">APAC countries</strong>: <strong class="kw-hero-inline">Morning Yoga (08:00 AM)</strong> and <strong class="kw-hero-inline">Core Pilates (10:00 AM)</strong> highlighted while evening <strong class="kw-hero-inline">HIIT Extreme</strong> is filtered out.',
         hiddenClassCategories: ['hiit'],
-        promoNote: 'Evening peak slot (HIIT Extreme 06:00 PM) is filtered out for this APAC country group.'
+        unitLabel: 'APAC Daylight Schedule Mode',
+        promoNote: 'APAC Multi-Country Rule: Evening HIIT Extreme hidden; morning/midday slots emphasized.'
     }
 };
 
 function getCurrentRegionKey() {
-    const saved = localStorage.getItem('fitlife_region_v18');
+    const saved = localStorage.getItem('fitlife_region_v19');
     return (saved && REGION_CONFIGS[saved]) ? saved : 'global';
 }
 
-function setRegionGroup(regionKey, shouldPersist = true) {
+function applyRegionToDom(regionKey) {
     const key = REGION_CONFIGS[regionKey] ? regionKey : 'global';
-    if (shouldPersist) {
-        localStorage.setItem('fitlife_region_v18', key);
-    }
     const cfg = REGION_CONFIGS[key];
 
     const selectEl = document.getElementById('geoRegionSelect');
@@ -693,24 +702,71 @@ function setRegionGroup(regionKey, shouldPersist = true) {
         noticeEl.textContent = cfg.notice;
     }
 
-    // Re-render classes if on classes page so country-group visibility rules apply
+    // 1) Prominent Hero headline & subtitle change on Home page
+    const heroH1 = document.querySelector('.hero-content h1');
+    if (heroH1) {
+        heroH1.innerHTML = cfg.heroTitleHtml;
+    }
+    const heroSub = document.querySelector('.hero-subtitle');
+    if (heroSub) {
+        heroSub.innerHTML = cfg.heroSubHtml;
+    }
+
+    // 2) Prominent region callout box inside .container on pages with .page-banner
+    const banner = document.querySelector('.container .page-banner');
+    if (banner) {
+        let box = document.getElementById('geoActiveRuleBox');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'geoActiveRuleBox';
+            box.className = 'geo-rule-callout';
+            banner.appendChild(box);
+        }
+        box.innerHTML = `<strong>Active Localization Rule (${cfg.flag} ${cfg.name}):</strong> ${cfg.promoNote} <span class="geo-pill-mini">${cfg.unitLabel}</span>`;
+    }
+
+    // 3) Re-render classes on classes.html (hides HIIT Extreme for apac_group)
     if (document.getElementById('classList')) {
         renderClasses(activeFilter);
     }
 
-    // Update macro food note if on tools page
+    // 4) Update Macro Calculator food equivalents & tip on tools.html
     const chickenSub = document.getElementById('resChicken');
-    if (chickenSub && key === 'india') {
+    const adviceEl = document.getElementById('resClassAdvice');
+    if (chickenSub) {
         const protText = document.getElementById('resProtein')?.textContent || '122 g';
         const gVal = parseInt(protText, 10) || 122;
-        chickenSub.textContent = `≈ ${Math.round((gVal / 18) * 100)}g paneer/dal or ${Math.round((gVal / 20) * 100)}g chicken`;
+        if (key === 'india') {
+            chickenSub.textContent = `≈ ${Math.round((gVal / 18) * 100)}g paneer/dal (Veg) or ${Math.round((gVal / 20) * 100)}g chicken`;
+        } else {
+            chickenSub.textContent = `≈ ${Math.round((gVal / 20) * 100)}g chicken breast`;
+        }
+    }
+    if (adviceEl) {
+        if (key === 'india') {
+            adviceEl.innerHTML = '<strong>India Localization Tip:</strong> Pair daily dal, paneer, or tofu protein goals with Morning Yoga (08:00 AM) and Core Pilates (10:00 AM).';
+        } else if (key === 'apac_group') {
+            adviceEl.innerHTML = '<strong>APAC Group Tip:</strong> Focus on Morning Yoga and Core Pilates daytime sessions while evening HIIT Extreme is hidden by region rule.';
+        } else if (key === 'eu_group') {
+            adviceEl.innerHTML = '<strong>EU &amp; UK Group Tip:</strong> All macro targets use metric kg/cm/kcal units and stay stored locally in your browser.';
+        } else {
+            adviceEl.innerHTML = '<strong>Recommended FitLife Class Pair:</strong> Balance strength &amp; cardio with 2x Core Pilates and 1x Morning Yoga per week.';
+        }
     }
 }
 
+function setRegionGroup(regionKey, shouldPersist = true) {
+    const key = REGION_CONFIGS[regionKey] ? regionKey : 'global';
+    if (shouldPersist) {
+        localStorage.setItem('fitlife_region_v19', key);
+    }
+    applyRegionToDom(key);
+}
+
 async function detectGeoIpRegion() {
-    const saved = localStorage.getItem('fitlife_region_v18');
+    const saved = localStorage.getItem('fitlife_region_v19');
     if (saved && REGION_CONFIGS[saved]) {
-        setRegionGroup(saved, false);
+        applyRegionToDom(saved);
         return;
     }
 
@@ -734,17 +790,16 @@ async function detectGeoIpRegion() {
         if (statusEl) {
             statusEl.textContent = `IP Country: ${cc || 'Unknown'}${info.country_name ? ' (' + info.country_name + ')' : ''}`;
         }
-        setRegionGroup(mapped, false);
+        applyRegionToDom(mapped);
     } catch (e) {
         if (statusEl) {
             statusEl.textContent = 'IP Lookup Fallback: Global Group';
         }
-        setRegionGroup('global', false);
+        applyRegionToDom('global');
     }
 }
 
-// Enhance renderClasses to honor country-group hidden categories
-const _origRenderClasses = renderClasses;
+// Override renderClasses cleanly to honor country-group hidden categories
 renderClasses = function(filter = activeFilter) {
     const classList = document.getElementById('classList');
     if (!classList) return;

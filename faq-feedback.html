@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQ &amp; Feedback Page | Class Booking, QR Pass, Trainers &amp; Counters - FitLife</title>
     <meta name="description" content="Expandable FAQ answers on FitLife online fitness class booking, smart QR code gym access, personal trainer inquiries, and visitor counters, plus a live feedback form.">
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
     <!-- Yandex.Metrika counter (https://metrika.yandex.ru) -->
     <script type="text/javascript">
         window.YANDEX_METRIKA_ID = 114398340;
@@ -38,6 +38,24 @@
             <li><a href="dashboard.html">My Dashboard</a></li>
         </ul>
     </nav>
+    <div class="geo-bar" role="region" aria-label="Geo-IP & Country Group Localization">
+        <div class="geo-bar-inner">
+            <div class="geo-meta">
+                <span class="geo-badge" id="geoDetectedBadge">🌐 Global / Default • Default Region Group</span>
+                <span class="geo-ip-tag" id="geoIpSource">Geo-IP Ready</span>
+                <span class="geo-notice" id="geoNoticeText">Global Default: Showing standard English headline, full class timetable, and standard macro units.</span>
+            </div>
+            <div class="geo-switcher">
+                <label for="geoRegionSelect">Country / Group:</label>
+                <select id="geoRegionSelect" onchange="setRegionGroup(this.value, true)">
+                    <option value="global">Global Default</option>
+                    <option value="india">India (Single Country Rule)</option>
+                    <option value="eu_group">EU &amp; UK (Country Group Rule)</option>
+                    <option value="apac_group">APAC Group (Country Group Rule)</option>
+                </select>
+            </div>
+        </div>
+    </div>
 
     <div class="container">
         <div class="page-banner">
@@ -188,6 +206,6 @@
         <p>&copy; 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.</p>
     </footer>
 
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>

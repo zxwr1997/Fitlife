@@ -1291,3 +1291,27 @@ footer {
     font-weight: 600;
     cursor: pointer;
 }
+
+.geo-rule-callout {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.95rem;
+    background-color: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #1b365d;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+}
+
+.geo-pill-mini {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
