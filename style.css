@@ -1331,3 +1331,42 @@ footer {
 .geo-detect-btn:hover {
     background-color: #0369a1;
 }
+
+
+/* ==========================================
+   Trilingual Language Switcher (EN / ZH / RU - v21)
+   ========================================== */
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.lang-label {
+    font-weight: 700;
+    color: #1b365d;
+    font-size: 0.8rem;
+}
+
+.lang-btn {
+    padding: 0.26rem 0.62rem;
+    border-radius: 6px;
+    border: 1.5px solid #0284c7;
+    background-color: #ffffff;
+    color: #0369a1;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.lang-btn:hover {
+    background-color: #e0f2fe;
+}
+
+.lang-btn.active {
+    background-color: #1b365d;
+    border-color: #1b365d;
+    color: #ffffff;
+}

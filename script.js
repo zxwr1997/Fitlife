@@ -888,3 +888,296 @@ renderClasses = function(filter = activeFilter) {
 document.addEventListener('DOMContentLoaded', () => {
     detectGeoIpRegion(false);
 });
+
+
+// ==========================================
+// 11. Trilingual Switcher (English / 中文 / Русский - v21)
+// ==========================================
+const SITE_I18N = {
+    en: {
+        langLabel: 'Lang / Язык / 语言:',
+        autoDetectBtn: 'Auto Detect IP',
+        regionLabel: 'Country / Group:',
+        nav: ['Home', 'Book Class', 'Fitness Tools', 'FAQ & Feedback', 'Checklist', 'Blog', 'My Dashboard'],
+        homeTitle: 'FitLife Gym | Online Fitness Class Booking, Macro Calculator & Cloud Platform',
+        homeBadge: 'Cloud Fitness Management Platform',
+        homeCta1: 'Book a Fitness Class Now',
+        homeCta2: 'Try Free Fitness Tools',
+        featureTitles: ['Real-Time Gym Class Booking', 'Macro Calculator & HIIT Timer', 'Smart QR Code Gym Access'],
+        guideSectionTitle: 'Member Guides, FAQ & Feedback, Training Checklist & Fitness Blog',
+        guideCards: [
+            { title: 'FAQ & Feedback', link: 'Open FAQ & Feedback →' },
+            { title: 'Workout Checklist', link: 'Open Checklist →' },
+            { title: 'FitLife Blog', link: 'Read Blog Posts →' }
+        ],
+        classesTitle: 'Available Fitness Classes & Online Fitness Class Booking',
+        classFilterBtns: ['All Fitness Classes', 'Morning Yoga / Yoga Classes', 'HIIT Workout', 'Core Pilates Class'],
+        reserveBtn: 'Reserve Seat',
+        soldOutBtn: 'Sold Out',
+        toolsTitle: 'FitLife Daily Calorie & Macro Calculator & HIIT Interval Timer',
+        macroHeading: 'Daily Calorie & Macro Calculator',
+        macroCalcBtn: 'Calculate My Macros & Food Guide',
+        macroSaveBtn: 'Save Plan to My Dashboard',
+        timerHeading: 'Interactive HIIT & Rest Interval Timer',
+        timerStartBtn: 'Start Workout',
+        timerPauseBtn: 'Pause',
+        timerResetBtn: 'Reset',
+        faqHeading: 'Frequently Asked Questions (FAQ)',
+        feedbackHeading: 'Member Feedback Form',
+        feedbackSubmitBtn: 'Submit Feedback',
+        checklistHeading: 'Pre-Class & Gym Entry Checklist',
+        checklistResetBtn: 'One-Click Reset',
+        blogPageTitle: 'FitLife Online Class Booking & Fitness Tools Guides',
+        blogFilterBtns: ['All Guides (2 Topics)', 'Online Class Booking', 'Fitness Tools & Prep'],
+        dashboardTitle: 'FitLife Member Dashboard & Smart QR Code Gym Access',
+        bookingHistTitle: 'My Upcoming Gym Bookings',
+        macroTargetTitle: 'My Daily Macro Target',
+        qrPassTitle: 'Smart QR Code Gym Access Pass',
+        footerNote: '© 2026 FitLife Cloud Fitness Platform. Designed by Zhou Xiaoweiran.'
+    },
+    zh: {
+        langLabel: '语言 / Lang / Язык:',
+        autoDetectBtn: '自动检测 IP',
+        regionLabel: '国家 / 分组：',
+        nav: ['首页', '在线约课', '健身工具', '问答与反馈', '准备清单', '健身博客', '个人中心'],
+        homeTitle: 'FitLife 健身平台 | 在线约课、宏量计算器与智能健身系统',
+        homeBadge: '云端智能健身管理平台',
+        homeCta1: '立即预约课程',
+        homeCta2: '体验免费健身工具',
+        featureTitles: ['实时团课预约', '宏量营养计算器与间歇计时器', '智能二维码入场'],
+        guideSectionTitle: '会员指南、问答反馈、训练清单与健身博客',
+        guideCards: [
+            { title: '问答与反馈', link: '打开问答与反馈 →' },
+            { title: '训练准备清单', link: '打开准备清单 →' },
+            { title: 'FitLife 博客', link: '浏览博客文章 →' }
+        ],
+        classesTitle: '可选健身课程与在线约课',
+        classFilterBtns: ['全部课程', '晨间瑜伽 / 瑜伽课', 'HIIT 高强度训练', '核心普拉提'],
+        reserveBtn: '立即预约',
+        soldOutBtn: '已满座',
+        toolsTitle: 'FitLife 每日热量与宏量营养素计算器 & HIIT 间歇计时器',
+        macroHeading: '每日热量与宏量营养素计算器',
+        macroCalcBtn: '计算宏量目标与饮食参考',
+        macroSaveBtn: '保存计划到个人中心',
+        timerHeading: '交互式 HIIT 与休息间歇计时器',
+        timerStartBtn: '开始训练',
+        timerPauseBtn: '暂停',
+        timerResetBtn: '重置',
+        faqHeading: '常见问题解答（FAQ）',
+        feedbackHeading: '会员反馈表单',
+        feedbackSubmitBtn: '提交反馈',
+        checklistHeading: '课前与入场准备清单（8 项）',
+        checklistResetBtn: '一键重置',
+        blogPageTitle: 'FitLife 在线约课与健身工具主题指南',
+        blogFilterBtns: ['全部指南（2 大主题）', '在线约课与筛选', '健身工具与准备'],
+        dashboardTitle: 'FitLife 会员中心与智能二维码入场通行证',
+        bookingHistTitle: '我的近期课程预约',
+        macroTargetTitle: '我的每日宏量目标',
+        qrPassTitle: '智能二维码入场通行证',
+        footerNote: '© 2026 FitLife 云端健身平台 · 作者：周小维然（Zhou Xiaoweiran）'
+    },
+    ru: {
+        langLabel: 'Язык / Lang / 语言:',
+        autoDetectBtn: 'Авто IP',
+        regionLabel: 'Страна / Группа:',
+        nav: ['Главная', 'Запись', 'Инструменты', 'FAQ и Отзывы', 'Чек-лист', 'Блог', 'Кабинет'],
+        homeTitle: 'FitLife | Онлайн-запись на тренировки, калькулятор КБЖУ и таймер HIIT',
+        homeBadge: 'Облачная платформа управления фитнесом',
+        homeCta1: 'Записаться на занятие',
+        homeCta2: 'Открыть фитнес-инструменты',
+        featureTitles: ['Онлайн-запись в реальном времени', 'Калькулятор КБЖУ и таймер HIIT', 'QR-пропуск в зал'],
+        guideSectionTitle: 'Руководства, FAQ и отзывы, чек-лист и блог',
+        guideCards: [
+            { title: 'FAQ и Отзывы', link: 'Открыть FAQ и отзывы →' },
+            { title: 'Чек-лист тренировки', link: 'Открыть чек-лист →' },
+            { title: 'Блог FitLife', link: 'Читать статьи →' }
+        ],
+        classesTitle: 'Доступные тренировки и онлайн-запись',
+        classFilterBtns: ['Все занятия', 'Утренняя йога / Йога', 'HIIT тренировка', 'Пилатес'],
+        reserveBtn: 'Забронировать место',
+        soldOutBtn: 'Мест нет',
+        toolsTitle: 'Калькулятор калорий и БЖУ FitLife и интервальный таймер HIIT',
+        macroHeading: 'Калькулятор калорий и БЖУ',
+        macroCalcBtn: 'Рассчитать КБЖУ и порции',
+        macroSaveBtn: 'Сохранить план в кабинет',
+        timerHeading: 'Интерактивный таймер интервалов HIIT и отдыха',
+        timerStartBtn: 'Старт',
+        timerPauseBtn: 'Пауза',
+        timerResetBtn: 'Сброс',
+        faqHeading: 'Частые вопросы (FAQ)',
+        feedbackHeading: 'Форма обратной связи',
+        feedbackSubmitBtn: 'Отправить отзыв',
+        checklistHeading: 'Чек-лист подготовки к тренировке (8 пунктов)',
+        checklistResetBtn: 'Сбросить отметки',
+        blogPageTitle: 'Руководства FitLife: онлайн-запись и фитнес-инструменты',
+        blogFilterBtns: ['Все темы (2)', 'Онлайн-запись', 'Инструменты и подготовка'],
+        dashboardTitle: 'Личный кабинет FitLife и QR-пропуск в зал',
+        bookingHistTitle: 'Мои записи на тренировки',
+        macroTargetTitle: 'Моя цель по КБЖУ',
+        qrPassTitle: 'Умный QR-пропуск в зал',
+        footerNote: '© 2026 FitLife Cloud Fitness Platform. Автор: Чжоу Сяовэйжань.'
+    }
+};
+
+function getCurrentLang() {
+    const saved = localStorage.getItem('fitlife_lang_v21');
+    return (saved && SITE_I18N[saved]) ? saved : 'en';
+}
+
+function applyLanguageToDom(langKey) {
+    const lang = SITE_I18N[langKey] ? langKey : 'en';
+    const dict = SITE_I18N[lang];
+    document.documentElement.setAttribute('lang', lang);
+
+    // Update active state on language buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    // Update language & geo-bar labels
+    document.querySelectorAll('.lang-label').forEach(el => {
+        el.textContent = dict.langLabel;
+    });
+    document.querySelectorAll('.geo-detect-btn').forEach(btn => {
+        btn.textContent = dict.autoDetectBtn;
+    });
+    document.querySelectorAll('.geo-switcher label').forEach(lbl => {
+        lbl.textContent = dict.regionLabel;
+    });
+
+    // Update top navbar links while preserving active class
+    const navAnchors = document.querySelectorAll('.navbar .nav-links a');
+    navAnchors.forEach((a, idx) => {
+        if (dict.nav[idx]) {
+            a.textContent = dict.nav[idx];
+        }
+    });
+
+    // Home page translations
+    if (document.body.getAttribute('data-page') === 'home') {
+        const badge = document.querySelector('.hero-badge');
+        if (badge) badge.textContent = dict.homeBadge;
+        const ctas = document.querySelectorAll('.hero-cta-group .btn');
+        if (ctas[0]) ctas[0].textContent = dict.homeCta1;
+        if (ctas[1]) ctas[1].textContent = dict.homeCta2;
+
+        const featH2s = document.querySelectorAll('section.features .card h2');
+        featH2s.forEach((h2, idx) => {
+            if (dict.featureTitles[idx]) h2.textContent = dict.featureTitles[idx];
+        });
+
+        const guideSec = document.querySelectorAll('section.seo-highlights')[0];
+        if (guideSec) {
+            const secH2 = guideSec.querySelector('.seo-highlights-inner > h2');
+            if (secH2) secH2.textContent = dict.guideSectionTitle;
+            const gCards = guideSec.querySelectorAll('.features .card');
+            gCards.forEach((card, idx) => {
+                const item = dict.guideCards[idx];
+                if (!item) return;
+                const h3 = card.querySelector('h3');
+                const a = card.querySelector('a.inline-link');
+                if (h3) h3.textContent = item.title;
+                if (a) a.textContent = item.link;
+            });
+        }
+    }
+
+    // Classes page translations
+    if (document.body.getAttribute('data-page') === 'classes') {
+        const h1 = document.querySelector('.page-banner h1');
+        if (h1) h1.textContent = dict.classesTitle;
+        const fBtns = document.querySelectorAll('.page-banner .filter-bar .filter-btn');
+        fBtns.forEach((btn, idx) => {
+            if (dict.classFilterBtns[idx]) btn.textContent = dict.classFilterBtns[idx];
+        });
+        document.querySelectorAll('.class-card .btn').forEach(btn => {
+            if (btn.disabled) btn.textContent = dict.soldOutBtn;
+            else btn.textContent = dict.reserveBtn;
+        });
+    }
+
+    // Tools page translations
+    if (document.body.getAttribute('data-page') === 'tools') {
+        const h1 = document.querySelector('.page-banner h1');
+        if (h1) h1.textContent = dict.toolsTitle;
+        const macroH2 = document.getElementById('macroToolHeading');
+        if (macroH2) macroH2.textContent = dict.macroHeading;
+        const calcBtn = document.querySelector('#macroForm button[type="submit"]');
+        if (calcBtn) calcBtn.textContent = dict.macroCalcBtn;
+        const saveBtn = document.querySelector('#macroResultBox .tool-actions .filter-btn');
+        if (saveBtn) saveBtn.textContent = dict.macroSaveBtn;
+        const timerH2 = document.getElementById('timerToolHeading');
+        if (timerH2) timerH2.textContent = dict.timerHeading;
+        const startBtn = document.getElementById('timerStartBtn');
+        if (startBtn && !timerState.isRunning) startBtn.textContent = dict.timerStartBtn;
+        const pauseBtn = document.getElementById('timerPauseBtn');
+        if (pauseBtn) pauseBtn.textContent = dict.timerPauseBtn;
+        const resetBtns = document.querySelectorAll('.timer-controls .filter-btn');
+        if (resetBtns[1]) resetBtns[1].textContent = dict.timerResetBtn;
+    }
+
+    // FAQ & Feedback page translations
+    if (document.body.getAttribute('data-page') === 'faq-feedback') {
+        const faqH2 = document.getElementById('faqHeading');
+        if (faqH2) faqH2.textContent = dict.faqHeading;
+        const fbH2 = document.getElementById('feedbackHeading');
+        if (fbH2) fbH2.textContent = dict.feedbackHeading;
+        const fbBtn = document.querySelector('#feedbackForm button[type="submit"]');
+        if (fbBtn) fbBtn.textContent = dict.feedbackSubmitBtn;
+    }
+
+    // Checklist page translations
+    if (document.body.getAttribute('data-page') === 'checklist') {
+        const chkH2 = document.getElementById('checklistHeading');
+        if (chkH2) chkH2.textContent = dict.checklistHeading;
+        const rstBtn = document.querySelector('.checklist-actions-inline .filter-btn');
+        if (rstBtn) rstBtn.textContent = dict.checklistResetBtn;
+    }
+
+    // Blog hub page translations
+    if (document.body.getAttribute('data-page') === 'blog') {
+        const h1 = document.querySelector('.page-banner h1');
+        if (h1) h1.textContent = dict.blogPageTitle;
+        const bBtns = document.querySelectorAll('.page-banner .filter-bar .filter-btn');
+        bBtns.forEach((btn, idx) => {
+            if (dict.blogFilterBtns[idx]) btn.textContent = dict.blogFilterBtns[idx];
+        });
+    }
+
+    // Dashboard page translations
+    if (document.body.getAttribute('data-page') === 'dashboard') {
+        const h1 = document.querySelector('.profile-header h1');
+        if (h1) h1.textContent = dict.dashboardTitle;
+        const dashCards = document.querySelectorAll('.dashboard-grid .card h2');
+        if (dashCards[0]) dashCards[0].textContent = dict.bookingHistTitle;
+        if (dashCards[1]) dashCards[1].textContent = dict.macroTargetTitle;
+        if (dashCards[2]) dashCards[2].textContent = dict.qrPassTitle;
+    }
+
+    // Footer copyright line
+    const footerCopy = document.querySelector('footer > p');
+    if (footerCopy) footerCopy.textContent = dict.footerNote;
+}
+
+function setSiteLanguage(langKey, shouldPersist = true) {
+    const key = SITE_I18N[langKey] ? langKey : 'en';
+    if (shouldPersist) {
+        localStorage.setItem('fitlife_lang_v21', key);
+    }
+    applyLanguageToDom(key);
+}
+
+// Wrap renderClasses so class cards also respect current language button labels
+const _origRenderClassesV21 = renderClasses;
+renderClasses = function(filter = activeFilter) {
+    _origRenderClassesV21(filter);
+    const dict = SITE_I18N[getCurrentLang()] || SITE_I18N.en;
+    document.querySelectorAll('.class-card .btn').forEach(btn => {
+        if (btn.disabled) btn.textContent = dict.soldOutBtn;
+        else btn.textContent = dict.reserveBtn;
+    });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyLanguageToDom(getCurrentLang());
+});
